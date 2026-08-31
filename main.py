@@ -7,8 +7,8 @@ rpc = Presence(CLIENT_ID)
 rpc.connect()
 
 statuses = [
-    ("Gra w GTA VI", "Los Santos"),
-    ("Zwiedzanie Los Santos", "Vice City"),
+    ("Gra w GTA VI", "Vice City"),
+    ("Zwiedzanie Los Santos", "Los Santos"),
     ("Jadę samochodem", "Los Santos"),
     ("Wykonuje misję", "Vice City"),
 ]
@@ -24,10 +24,12 @@ try:
                 start=int(time.time())
             )
 
-            print(f"Status: {details} {state}")
+            print(f"Status: {details} | {state}")
 
+            # Zmiana statusu co 2 minuty
             time.sleep(120)
 
 except KeyboardInterrupt:
     rpc.clear()
     rpc.close()
+    print("Aplikacja zakończona")
